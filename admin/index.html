@@ -1,40 +1,353 @@
+
 <!doctype html>
 <html lang="pt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102a3b">
-  <meta name="description" content="Acesso privado à área de administração da MELAYANE.">
+  <meta name="description" content="Área de administração e ferramentas internas da MELAYANE.">
   <meta name="robots" content="noindex, nofollow">
+
   <title>Administração | MELAYANE</title>
-  <link rel="icon" href="../assets/icon-melayane-512.png" type="image/png">
+
+  <link rel="icon"
+        href="../assets/icon-melayane-512.png"
+        type="image/png">
+
   <style>
-    :root{color-scheme:light;--navy:#102a3b;--deep:#0a202d;--green:#39877f;--muted:#64747e;--line:#dce5e7}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#eff7f4,#f7faf7 55%,#e6f2ef);font-family:Inter,"Segoe UI",Arial,sans-serif;color:#1b2a32}
-    .card{width:min(100%,520px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(28px,6vw,48px);box-shadow:0 24px 70px #102a3b14;text-align:center}
-    .logo{width:104px;height:104px;object-fit:contain;margin:0 auto 18px}
-    .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--green)}
-    h1{font-size:clamp(29px,6vw,38px);letter-spacing:-1.4px;line-height:1.15;margin:12px 0}
-    p{color:var(--muted);font-size:15px;line-height:1.75;margin:12px 0}
-    .button{display:inline-flex;justify-content:center;align-items:center;gap:12px;margin:22px 0 10px;padding:15px 24px;min-height:52px;border-radius:9px;background:var(--navy);color:white;text-decoration:none;font-size:14px;font-weight:800;transition:transform .2s,background .2s}
-    .button:hover{background:var(--deep);transform:translateY(-2px)}
-    .security{margin:18px 0 0;padding:14px 16px;border-radius:10px;background:#f1f7f4;color:#49665f;font-size:12px;line-height:1.6}
-    .back{display:inline-block;margin-top:22px;color:var(--green);font-size:13px;font-weight:700;text-decoration:none}
-    .back:hover{text-decoration:underline}
-    footer{margin-top:28px;color:#89979b;font-size:11px}
+    :root {
+      color-scheme: light;
+      --navy: #102a3b;
+      --deep: #0a202d;
+      --green: #39877f;
+      --muted: #64747e;
+      --line: #dce5e7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: linear-gradient(
+        135deg,
+        #eff7f4,
+        #f7faf7 55%,
+        #e6f2ef
+      );
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #1b2a32;
+    }
+
+    .card {
+      width: min(100%, 850px);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(24px, 5vw, 44px);
+      box-shadow: 0 24px 70px #102a3b14;
+      text-align: center;
+    }
+
+    .logo {
+      width: 104px;
+      height: 104px;
+      object-fit: contain;
+      margin: 0 auto 18px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    h1 {
+      font-size: clamp(27px, 6vw, 38px);
+      letter-spacing: -1.4px;
+      line-height: 1.15;
+      margin: 12px 0;
+      color: var(--navy);
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+      margin: 12px 0;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin: 30px 0 20px;
+    }
+
+    .tool {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfdfc;
+      text-align: left;
+      transition: box-shadow .2s, border-color .2s;
+    }
+
+    .tool:hover {
+      border-color: var(--green);
+      box-shadow: 0 8px 24px #102a3b12;
+    }
+
+    .tool-icon {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      background: #e6f2ef;
+      color: var(--green);
+      border-radius: 12px;
+      font-size: 25px;
+      margin-bottom: 16px;
+    }
+
+    .tool h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: var(--navy);
+    }
+
+    .tool p {
+      flex: 1;
+      font-size: 14px;
+      line-height: 1.65;
+      margin: 0 0 18px;
+    }
+
+    .tool-label {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 10px;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px;
+      min-height: 52px;
+      border-radius: 9px;
+      background: var(--navy);
+      color: white;
+      text-decoration: none;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform .2s, background .2s;
+    }
+
+    .button:hover {
+      background: var(--deep);
+      transform: translateY(-2px);
+    }
+
+    .button:focus-visible,
+    .back:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 4px;
+    }
+
+    .security {
+      margin: 24px 0 0;
+      padding: 16px;
+      border-radius: 10px;
+      background: #f1f7f4;
+      color: #49665f;
+      font-size: 12px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 24px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .back:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 28px;
+      color: #89979b;
+      font-size: 11px;
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding: 14px;
+      }
+
+      .tools {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .tool {
+        padding: 20px;
+      }
+
+      .logo {
+        width: 85px;
+        height: 85px;
+      }
+    }
   </style>
 </head>
+
 <body>
+
   <main class="card">
-    <img class="logo" src="../assets/icon-melayane-512.png" alt="Logótipo MELAYANE">
-    <div class="eyebrow">Área reservada</div>
+
+    <img class="logo"
+         src="../assets/icon-melayane-512.png"
+         alt="Logótipo MELAYANE">
+
+    <div class="eyebrow">
+      Área reservada
+    </div>
+
     <h1>Administração MELAYANE</h1>
-    <p>Consulte e acompanhe os pedidos enviados através do nosso website, actualize o estado de atendimento e mantenha a informação organizada.</p>
-    <a class="button" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fscript.google.com%2Fmacros%2Fs%2FAKfycbwon_0YGLz6J3fGJkKR24ZHWxuEL_cBI4zK5LaO4Kb2i3lPyLk0BlytfrJhEMwegSoK%2Fexec" target="_blank" rel="noopener noreferrer">Escolher conta Google e entrar <span aria-hidden="true">↗</span></a>
-    <div class="security">🔒 O painel é privado e protegido pelo Google. Escolha a conta Google administracao@melayane.co.mz. Se escolher outra conta, o acesso será recusado. Esta página não apresenta nem armazena dados dos pedidos.</div>
-    <a class="back" href="../">← Voltar ao website</a>
-    <footer>© 2026 MELAYANE — Investimentos e Serviços</footer>
+
+    <p>
+      Portal de acesso às ferramentas de gestão interna
+      da MELAYANE. Seleccione a plataforma que pretende utilizar.
+    </p>
+
+    <section class="tools"
+             aria-label="Ferramentas de administração">
+
+      <!-- PAINEL ADMINISTRATIVO -->
+
+      <article class="tool">
+
+        <div class="tool-icon" aria-hidden="true">
+          &#128203;
+        </div>
+
+        <div class="tool-label">
+          Gestão administrativa
+        </div>
+
+        <h2>Painel administrativo</h2>
+
+        <p>
+          Consulte e acompanhe os pedidos enviados
+          através do website, actualize o estado de
+          atendimento e mantenha a informação organizada.
+        </p>
+
+        <a class="button"
+           href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fscript.google.com%2Fmacros%2Fs%2FAKfycbwon_0YGLz6J3fGJkKR24ZHWxuEL_cBI4zK5LaO4Kb2i3lPyLk0BlytfrJhEMwegSoK%2Fexec"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          Aceder ao painel administrativo
+          <span aria-hidden="true">↗</span>
+
+        </a>
+
+      </article>
+
+      <!-- GESTÃO DE PROJECTOS -->
+
+      <article class="tool">
+
+        <div class="tool-icon" aria-hidden="true">
+          &#128202;
+        </div>
+
+        <div class="tool-label">
+          Planeamento e monitoria
+        </div>
+
+        <h2>Gestão de projectos</h2>
+
+        <p>
+          Acompanhe a execução de actividades,
+          cronogramas, levantamentos, ocorrências,
+          indicadores de progresso e relatórios
+          dos projectos da MELAYANE.
+        </p>
+
+        <a class="button"
+           href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fscript.google.com%2Fmacros%2Fs%2FAKfycbwd2HTQXCAA91Qpkg8ZaQMPKbMB28PZy28R_OTuMvgAVIO4EuJxCJm_UZxttbmy5aYY%2Fexec"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          Aceder à gestão de projectos
+          <span aria-hidden="true">↗</span>
+
+        </a>
+
+      </article>
+
+    </section>
+
+    <div class="security">
+
+      <strong>
+        🔒 Acesso restrito
+      </strong>
+
+      <br>
+
+      As plataformas são privadas e protegidas
+      pelas respectivas permissões de acesso do Google.
+
+      <br>
+
+      Seleccione a conta autorizada:
+
+      <br>
+
+      <strong>
+        administracao@melayane.co.mz
+      </strong>
+
+      <br>
+
+      Esta página não apresenta nem armazena
+      dados das plataformas internas.
+
+    </div>
+
+    <a class="back" href="../">
+      ← Voltar ao website
+    </a>
+
+    <footer>
+      © 2026 MELAYANE — Investimentos e Serviços
+    </footer>
+
   </main>
+
 </body>
 </html>
